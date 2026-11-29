@@ -36,7 +36,10 @@ export function ShiftDetails({ shift, cleaners, candidates, selectedCleanerId, o
       {shift.absenceNote && (
         <div className="flex gap-2 rounded-md border bg-muted/40 p-3 text-sm">
           <Info className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-          <div><div className="font-medium">Poissaolo</div><p className="text-muted-foreground">{shift.absenceNote}</p></div>
+          <div>
+            <div className="font-medium">Poissaolo</div>
+            <p className="text-muted-foreground">{shift.absenceNote}</p>
+          </div>
         </div>
       )}
 
@@ -45,7 +48,9 @@ export function ShiftDetails({ shift, cleaners, candidates, selectedCleanerId, o
           <AlertTriangle className="mt-0.5 size-4 shrink-0" />
           <div>
             <div className="font-medium">Vaatii työnjohtajan selvitystä</div>
-            <p>Sopivaa sijaista ei ole. Vuoro jää kattamatta, kunnes asia hoidetaan, esim. asiakkaan kanssa sopimalla.</p>
+            <p>
+              Sopivaa sijaista ei ole. Vuoro jää kattamatta, kunnes asia hoidetaan, esim. asiakkaan kanssa sopimalla.
+            </p>
           </div>
         </div>
       )}
@@ -61,7 +66,9 @@ export function ShiftDetails({ shift, cleaners, candidates, selectedCleanerId, o
             onSelect={onSelectCleaner}
           />
         ) : (
-          <p className="rounded-md border border-dashed p-4 text-sm text-muted-foreground">Vuorolla on tekijä – sijaista ei tarvita.</p>
+          <p className="rounded-md border border-dashed p-4 text-sm text-muted-foreground">
+            Vuorolla on tekijä – sijaista ei tarvita.
+          </p>
         )}
       </section>
 
@@ -73,9 +80,22 @@ export function ShiftDetails({ shift, cleaners, candidates, selectedCleanerId, o
           </p>
         )}
         {/* TODO(reassignment confirmation): enable and wire this to your confirm handler. */}
-        <Button className="w-full" size="lg" disabled title="Ei vielä käytössä">Vahvista sijainen</Button>
+        <Button
+          className="w-full"
+          size="lg"
+          disabled={!selectedCleanerId || !needsReplacement}
+          onClick={() => {
+            if (selectedCleanerId) {
+              onConfirmReplacement(selectedCleanerId);
+            }
+          }}
+        >
+          Vahvista sijainen
+        </Button>
         {/* TODO(absence reporting): wire this to your absence workflow. */}
-        <Button className="w-full" variant="outline" disabled title="Ei vielä käytössä">Merkitse tekijä poissaolevaksi</Button>
+        <Button className="w-full" variant="outline" disabled title="Ei vielä käytössä">
+          Merkitse tekijä poissaolevaksi
+        </Button>
         <p className="text-center text-xs text-muted-foreground">Toiminnot eivät ole vielä käytössä tässä demossa.</p>
       </div>
     </div>
@@ -85,7 +105,10 @@ export function ShiftDetails({ shift, cleaners, candidates, selectedCleanerId, o
 function Detail({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
     <div className="rounded-md bg-muted/40 p-2.5">
-      <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">{icon}{label}</dt>
+      <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
+        {icon}
+        {label}
+      </dt>
       <dd className="mt-0.5 truncate font-medium">{value}</dd>
     </div>
   );
