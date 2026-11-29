@@ -4,7 +4,12 @@ import { cleanerById } from "../selectors";
 import { StatusBadge } from "./StatusBadge";
 import { cn } from "@/lib/utils";
 
-<ShiftList shifts={currentShifts} cleaners={cleaners} selectedId={selectedId} onSelect={handleSelect} />;
+interface Props {
+  shifts: Shift[];
+  cleaners: Cleaner[];
+  selectedId: string | null;
+  onSelect: (id: string) => void;
+}
 
 export function ShiftList({ shifts, cleaners, selectedId, onSelect }: Props) {
   return (

@@ -38,7 +38,6 @@ export function DispatcherDashboard({ dateLabel, shifts, cleaners, candidates, a
     if (isMobile) setSheetOpen(true);
   };
 
-  const selected = currentShifts.find((s) => s.id === selectedId) ?? null;
 
   const handleConfirmReplacement = (cleanerId: string) => {
     if (!selected) return;
@@ -91,7 +90,7 @@ export function DispatcherDashboard({ dateLabel, shifts, cleaners, candidates, a
 
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem]">
           <div className="min-w-0 space-y-6">
-            <ShiftList shifts={shifts} cleaners={cleaners} selectedId={selectedId} onSelect={handleSelect} />
+            <ShiftList shifts={currentShifts} cleaners={cleaners} selectedId={selectedId} onSelect={handleSelect} />
             <ActivityLog entries={activity} />
           </div>
           <aside className="hidden lg:block">

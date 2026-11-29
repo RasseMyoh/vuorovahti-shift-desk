@@ -2,7 +2,7 @@ import type { Cleaner, Shift } from "./types";
 
 export function findTimeConflict(cleanerID: string, targetShift: Shift, allShifts: Shift[]): Shift | undefined {
   const toMin = (time: string) => {
-    const [hours, minutes] = time.split(":").map(Number);
+    const [hours = 0, minutes = 0] = time.split(":").map(Number);
     return hours * 60 + minutes;
   };
   const targetStart = toMin(targetShift.start);
@@ -38,7 +38,7 @@ export function findEligibleSubstitutes(targetShift: Shift, cleaners: Cleaner[],
   });
 }
 
-export function reassingShift(
+export function reassignShift(
   targetShiftId: string,
   cleanerId: string,
   allShifts: Shift[],
