@@ -38,7 +38,6 @@ export function DispatcherDashboard({ dateLabel, shifts, cleaners, candidates, a
     if (isMobile) setSheetOpen(true);
   };
 
-
   // Presentation-only: picking a candidate never changes an assignment or a status.
   const handleSelectCandidate = (cleanerId: string) => {
     setSelectedCleanerId((current) => (current === cleanerId ? null : cleanerId));
@@ -56,7 +55,10 @@ export function DispatcherDashboard({ dateLabel, shifts, cleaners, candidates, a
   };
 
   const details = selected ? (
-    <ShiftDetails shift={selected} cleaners={cleaners} candidates={candidatesForShift(candidates, selected.id)}
+    <ShiftDetails
+      shift={selected}
+      cleaners={cleaners}
+      candidates={candidatesForShift(candidates, selected.id)}
       selectedCleanerId={selectedCleanerId}
       onSelectCleaner={handleSelectCandidate}
       onConfirmReplacement={handleConfirmReplacement}
@@ -64,6 +66,13 @@ export function DispatcherDashboard({ dateLabel, shifts, cleaners, candidates, a
   ) : (
     <p className="text-sm text-muted-foreground">Valitse vuoro listasta.</p>
   );
+
+  const handleReset = () => {
+    setCurrentShifts(shifts);
+    setSelectedId(shifts.find((Shift) => Shift.status === "uncovered")?.id ?? shifts[0]?.id ?? null);
+    setSelectedCleanerId(null);
+    setSheetOpen(false);
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -79,13 +88,7 @@ export function DispatcherDashboard({ dateLabel, shifts, cleaners, candidates, a
             </p>
           </div>
           {/* TODO(reset-to-sample-data): wire onClick to restore mockData.ts state. */}
-          <Button
-            variant="outline"
-            size="sm"
-            className="justify-self-start"
-            title="Ei vielä käytössä"
-            onClick={() => {}}
-          >
+          <Button variant="outline" size="sm" className="justify-self-start" onClick={handleReset}>
             <RotateCcw /> Palauta esimerkkidata
           </Button>
         </div>
