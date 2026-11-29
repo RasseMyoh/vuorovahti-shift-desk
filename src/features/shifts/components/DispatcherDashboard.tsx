@@ -10,6 +10,7 @@ import { ActivityLog } from "./ActivityLog";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { reassignShift } from "../workflow";
 
 export interface DispatcherDashboardProps {
   dateLabel: string;
@@ -20,12 +21,16 @@ export interface DispatcherDashboardProps {
 }
 
 export function DispatcherDashboard({ dateLabel, shifts, cleaners, candidates, activity }: DispatcherDashboardProps) {
+  const [currentShifts, setCurrentShifts] = useState(shifts);
   // Presentation-only state: which shift is shown. Never mutates shifts.
-  const [selectedId, setSelectedId] = useState<string | null>(shifts.find((s) => s.status === "uncovered")?.id ?? shifts[0]?.id ?? null);
+  const [selectedId, setSelectedId] = useState<string | null>(
+    shifts.find((s) => s.status === "uncovered")?.id ?? shifts[0]?.id ?? null,
+  );
+  const [selectedCleanerId, setSelectedCleanerId] = useState<string | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const isMobile = useIsMobile();
-  const selected = shifts.find((s) => s.id === selectedId) ?? null;
-  const stats = summarize(shifts, cleaners);
+  const selected = currentShifts.find((s) => s.id === selectedId) ?? null;
+  const stats = summarize(currentShifts, cleaners);
 
   const handleSelect = (id: string) => {
     setSelectedId(id);
@@ -47,16 +52,28 @@ export function DispatcherDashboard({ dateLabel, shifts, cleaners, candidates, a
             <p className="text-sm text-muted-foreground md:hidden">{dateLabel}</p>
             <h1 className="text-2xl font-semibold tracking-tight">Päivän vuorot</h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              {stats.total} vuoroa, joista {stats.uncovered} kattamatta ja {stats.reassigned} uudelleenjaettu. Tarkista kattamattomat vuorot ensin.
+              {stats.total} vuoroa, joista {stats.uncovered} kattamatta ja {stats.reassigned} uudelleenjaettu. Tarkista
+              kattamattomat vuorot ensin.
             </p>
           </div>
           {/* TODO(reset-to-sample-data): wire onClick to restore mockData.ts state. */}
-          <Button variant="outline" size="sm" className="justify-self-start" title="Ei vielä käytössä" onClick={() => {}}>
+          <Button
+            variant="outline"
+            size="sm"
+            className="justify-self-start"
+            title="Ei vielä käytössä"
+            onClick={() => {}}
+          >
             <RotateCcw /> Palauta esimerkkidata
           </Button>
         </div>
 
-        <SummaryCards total={stats.total} confirmed={stats.confirmed} uncovered={stats.uncovered} available={stats.available} />
+        <SummaryCards
+          total={stats.total}
+          confirmed={stats.confirmed}
+          uncovered={stats.uncovered}
+          available={stats.available}
+        />
 
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem]">
           <div className="min-w-0 space-y-6">
