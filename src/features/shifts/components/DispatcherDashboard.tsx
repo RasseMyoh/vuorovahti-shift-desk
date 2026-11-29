@@ -59,6 +59,7 @@ export function DispatcherDashboard({ dateLabel, shifts, cleaners, candidates, a
     <ShiftDetails shift={selected} cleaners={cleaners} candidates={candidatesForShift(candidates, selected.id)}
       selectedCleanerId={selectedCleanerId}
       onSelectCleaner={handleSelectCandidate}
+      onConfirmReplacement={handleConfirmReplacement}
     />
   ) : (
     <p className="text-sm text-muted-foreground">Valitse vuoro listasta.</p>

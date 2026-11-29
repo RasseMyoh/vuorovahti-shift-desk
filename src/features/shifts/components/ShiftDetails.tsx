@@ -11,9 +11,10 @@ interface Props {
   candidates: Candidate[];
   selectedCleanerId: string | null;
   onSelectCleaner: (cleanerId: string) => void;
+  onConfirmReplacement: (cleanerId: string) => void;
 }
 
-export function ShiftDetails({ shift, cleaners, candidates, selectedCleanerId, onSelectCleaner }: Props) {
+export function ShiftDetails({ shift, cleaners, candidates, selectedCleanerId, onSelectCleaner, onConfirmReplacement }: Props) {
   const cleaner = cleanerById(cleaners, shift.assignedCleanerId);
   const needsReplacement = shift.status === "uncovered";
   return (

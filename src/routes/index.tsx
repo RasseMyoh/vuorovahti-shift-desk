@@ -7,6 +7,10 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "Päivän vuorot – Vuorovahti" },
       { name: "description", content: "Vuorovahti: siivousvuorojen työnjohtonäkymä (demo)." },
+      { property: "og:title", content: "Päivän vuorot – Vuorovahti" },
+      { property: "og:description", content: "Vuorovahti: siivousvuorojen työnjohtonäkymä (demo)." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Index,
