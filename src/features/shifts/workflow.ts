@@ -1,10 +1,6 @@
-hasTimeConflict(cleanerID, targetShift, allShifts);
-findEligibleSubstitutes(targetShift, cleaners, allShifts);
-reassignShift(targetShiftId, cleanerId, allShifts);
-
 import type { Shift } from "./types";
 
-export function hasTimeConflict(cleanerID: string, targetShift: Shift, allShifts: Shift[]): Shift | undefined {
+export function findTimeConflict(cleanerID: string, targetShift: Shift, allShifts: Shift[]): Shift | undefined {
   const toMin = (time: string) => {
     const [hours, minutes] = time.split(":").map(Number);
     return hours * 60 + minutes;
@@ -22,3 +18,7 @@ export function hasTimeConflict(cleanerID: string, targetShift: Shift, allShifts
     return targetStart < shiftEnd && shiftStart < targetEnd;
   });
 }
+
+export function findEligibleSubstitutes(targetShift: Shift, cleaners: string, allShifts: Shift[]): string {}
+
+export function reassingShift(targetShiftID: string, cleanerID: Shift, allShifts: Shift[]): Shift | undefined {}
