@@ -37,6 +37,17 @@ export function DispatcherDashboard({ dateLabel, shifts, cleaners, candidates, a
     if (isMobile) setSheetOpen(true);
   };
 
+  const handleConfirmReplacement = (cleanerId: string) => {
+    if (!selected) return;
+
+    try {
+      setCurrentShifts((current) => reassignShift(selected.id, cleanerId, current, cleaners));
+      setSelectedCleanerId(null);
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Uudelleenjako ei onnistunut.");
+    }
+  };
+
   const details = selected ? (
     <ShiftDetails shift={selected} cleaners={cleaners} candidates={candidatesForShift(candidates, selected.id)} />
   ) : (
