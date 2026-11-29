@@ -43,4 +43,26 @@ export function reassingShift(
   cleanerID: string,
   allShifts: Shift[],
   cleaners: Cleaner[],
-): Shift[] {}
+): Shift[] {
+  const targetShift = allShifts.find((Shift) => Shift.id === targetShiftID);
+
+  if (!targetShift) {
+    throw new Error("Vuoroa ei löydy.");
+  }
+
+  const eligibleSubstitutes = findEligibleSubstitutes(targetShift, cleaners, allShifts);
+
+  if (!eligibleSubstitutes.some((cleaner) => cleaner.id === cleanerID)) {
+    throw new Error("Työntekijä ei ole sopiva sijainen tälle vuorolle.");
+  }
+
+  return allShifts.map((Shift) =>
+    Shift.id === targetShiftID
+      ? {
+          ...Shift,
+          assignedCleanerId: cleanerID,
+          status: "reassigned",
+        }
+      : Shift,
+  );
+}
