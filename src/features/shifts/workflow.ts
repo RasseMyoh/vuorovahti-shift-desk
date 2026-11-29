@@ -1,4 +1,4 @@
-import type { Shift } from "./types";
+import type { Cleaner, Shift } from "./types";
 
 export function findTimeConflict(cleanerID: string, targetShift: Shift, allShifts: Shift[]): Shift | undefined {
   const toMin = (time: string) => {
@@ -20,7 +20,7 @@ export function findTimeConflict(cleanerID: string, targetShift: Shift, allShift
 }
 
 export function findEligibleSubstitutes(targetShift: Shift, cleaners: Cleaner[], allShifts: Shift[]): Cleaner[] {
-  const requiredSkillByService: Record<string> = {
+  const requiredSkillByService: Record<string, string> = {
     Toimistosiivous: "Toimisto",
     Porraskäytävä: "Porraskäytävä",
     Kotisiivous: "Kotisiivous",
@@ -39,12 +39,12 @@ export function findEligibleSubstitutes(targetShift: Shift, cleaners: Cleaner[],
 }
 
 export function reassingShift(
-  targetShiftID: string,
-  cleanerID: string,
+  targetShiftId: string,
+  cleanerId: string,
   allShifts: Shift[],
   cleaners: Cleaner[],
 ): Shift[] {
-  const targetShift = allShifts.find((Shift) => Shift.id === targetShiftID);
+  const targetShift = allShifts.find((Shift) => Shift.id === targetShiftId);
 
   if (!targetShift) {
     throw new Error("Vuoroa ei löydy.");
@@ -52,15 +52,15 @@ export function reassingShift(
 
   const eligibleSubstitutes = findEligibleSubstitutes(targetShift, cleaners, allShifts);
 
-  if (!eligibleSubstitutes.some((cleaner) => cleaner.id === cleanerID)) {
+  if (!eligibleSubstitutes.some((cleaner) => cleaner.id === cleanerId)) {
     throw new Error("Työntekijä ei ole sopiva sijainen tälle vuorolle.");
   }
 
   return allShifts.map((Shift) =>
-    Shift.id === targetShiftID
+    Shift.id === targetShiftId
       ? {
           ...Shift,
-          assignedCleanerId: cleanerID,
+          assignedCleanerId: cleanerId,
           status: "reassigned",
         }
       : Shift,
