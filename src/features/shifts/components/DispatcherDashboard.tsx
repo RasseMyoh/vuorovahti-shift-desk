@@ -51,7 +51,10 @@ export function DispatcherDashboard({ dateLabel, shifts, cleaners, candidates, a
   };
 
   const details = selected ? (
-    <ShiftDetails shift={selected} cleaners={cleaners} candidates={candidatesForShift(candidates, selected.id)} />
+    <ShiftDetails shift={selected} cleaners={cleaners} candidates={candidatesForShift(candidates, selected.id)}
+      selectedCleanerId={selectedCleanerId}
+      onSelectCleaner={setSelectedCleanerId}
+    />
   ) : (
     <p className="text-sm text-muted-foreground">Valitse vuoro listasta.</p>
   );

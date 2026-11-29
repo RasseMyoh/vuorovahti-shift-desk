@@ -5,9 +5,15 @@ import { StatusBadge } from "./StatusBadge";
 import { CandidateList } from "./CandidateList";
 import { Button } from "@/components/ui/button";
 
-interface Props { shift: Shift; cleaners: Cleaner[]; candidates: Candidate[] }
+interface Props {
+  shift: Shift;
+  cleaners: Cleaner[];
+  candidates: Candidate[];
+  selectedCleanerId: string | null;
+  onSelectCleaner: (cleanerId: string) => void;
+}
 
-export function ShiftDetails({ shift, cleaners, candidates }: Props) {
+export function ShiftDetails({ shift, cleaners, candidates, selectedCleanerId, onSelectCleaner }: Props) {
   const cleaner = cleanerById(cleaners, shift.assignedCleanerId);
   const needsReplacement = shift.status === "uncovered";
   return (
@@ -48,7 +54,12 @@ export function ShiftDetails({ shift, cleaners, candidates }: Props) {
         <h3 className="mb-2 text-sm font-semibold">Sijaisehdokkaat</h3>
         {/* TODO(replacement eligibility): pass candidates from your own eligibility logic. */}
         {needsReplacement ? (
-          <CandidateList candidates={candidates} cleaners={cleaners} />
+          <CandidateList
+            candidates={candidates}
+            cleaners={cleaners}
+            selectedCleanerId={selectedCleanerId}
+            onSelect={onSelectCleaner}
+          />
         ) : (
           <p className="rounded-md border border-dashed p-4 text-sm text-muted-foreground">Vuorolla on tekijä – sijaista ei tarvita.</p>
         )}

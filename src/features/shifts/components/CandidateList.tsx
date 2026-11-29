@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 export function CandidateList({
   candidates,
   cleaners,
-  selectedCleanedId,
+  selectedCleanerId,
   onSelect,
 }: {
   candidates: Candidate[];
