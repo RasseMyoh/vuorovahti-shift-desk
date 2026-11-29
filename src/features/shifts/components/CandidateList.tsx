@@ -11,6 +11,8 @@ export function CandidateList({
 }: {
   candidates: Candidate[];
   cleaners: Cleaner[];
+  selectedCleanerId: string | null;
+  onSelect: (cleanerId: string) => void;
 }) {
   if (candidates.length === 0) {
     return (
