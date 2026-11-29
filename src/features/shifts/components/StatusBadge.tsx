@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 const labels: Record<ShiftStatus, string> = {
   confirmed: "Vahvistettu",
-  uncovered: "Kattamatta",
+  uncovered: "Puuttuu",
   reassigned: "Uudelleenjaettu",
 };
 
@@ -15,7 +15,12 @@ const styles: Record<ShiftStatus, string> = {
 
 export function StatusBadge({ status }: { status: ShiftStatus }) {
   return (
-    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap", styles[status])}>
+    <span
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap",
+        styles[status],
+      )}
+    >
       <span className="size-1.5 rounded-full bg-current" aria-hidden />
       {labels[status]}
     </span>
