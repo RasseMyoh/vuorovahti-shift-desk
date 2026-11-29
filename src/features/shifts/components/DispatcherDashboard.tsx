@@ -39,6 +39,11 @@ export function DispatcherDashboard({ dateLabel, shifts, cleaners, candidates, a
   };
 
 
+  // Presentation-only: picking a candidate never changes an assignment or a status.
+  const handleSelectCandidate = (cleanerId: string) => {
+    setSelectedCleanerId((current) => (current === cleanerId ? null : cleanerId));
+  };
+
   const handleConfirmReplacement = (cleanerId: string) => {
     if (!selected) return;
 
@@ -53,7 +58,7 @@ export function DispatcherDashboard({ dateLabel, shifts, cleaners, candidates, a
   const details = selected ? (
     <ShiftDetails shift={selected} cleaners={cleaners} candidates={candidatesForShift(candidates, selected.id)}
       selectedCleanerId={selectedCleanerId}
-      onSelectCleaner={setSelectedCleanerId}
+      onSelectCleaner={handleSelectCandidate}
     />
   ) : (
     <p className="text-sm text-muted-foreground">Valitse vuoro listasta.</p>

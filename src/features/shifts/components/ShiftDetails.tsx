@@ -66,6 +66,12 @@ export function ShiftDetails({ shift, cleaners, candidates, selectedCleanerId, o
       </section>
 
       <div className="space-y-2 border-t pt-4">
+        {selectedCleanerId && (
+          <p className="text-xs text-muted-foreground">
+            Valittu sijainen:{" "}
+            <span className="font-medium text-foreground">{cleanerById(cleaners, selectedCleanerId)?.name}</span>
+          </p>
+        )}
         {/* TODO(reassignment confirmation): enable and wire this to your confirm handler. */}
         <Button className="w-full" size="lg" disabled title="Ei vielä käytössä">Vahvista sijainen</Button>
         {/* TODO(absence reporting): wire this to your absence workflow. */}
