@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Shift demo lives in src/features/shifts: types.ts (interfaces), mockData.ts (fictional data only), components/ (presentation). Why: user will plug in their own TypeScript logic later.
+- Components receive data via props and must not mutate assignments/statuses; workflow buttons stay disabled until the user wires logic. Why: scaffold-only scope.
