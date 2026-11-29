@@ -34,8 +34,11 @@ export function DispatcherDashboard({ dateLabel, shifts, cleaners, candidates, a
 
   const handleSelect = (id: string) => {
     setSelectedId(id);
+    setSelectedCleanerId(null);
     if (isMobile) setSheetOpen(true);
   };
+
+  const selected = currentShifts.find((s) => s.id === selectedId) ?? null;
 
   const handleConfirmReplacement = (cleanerId: string) => {
     if (!selected) return;
