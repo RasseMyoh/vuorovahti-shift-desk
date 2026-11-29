@@ -19,6 +19,28 @@ export function findTimeConflict(cleanerID: string, targetShift: Shift, allShift
   });
 }
 
-export function findEligibleSubstitutes(targetShift: Shift, cleaners: string, allShifts: Shift[]): string {}
+export function findEligibleSubstitutes(targetShift: Shift, cleaners: Cleaner[], allShifts: Shift[]): Cleaner[] {
+  const requiredSkillByService: Record<string> = {
+    Toimistosiivous: "Toimisto",
+    Porraskäytävä: "Porraskäytävä",
+    Kotisiivous: "Kotisiivous",
+    Muuttosiivous: "Muuttosiivous",
+  };
+  const requiredSkill = requiredSkillByService[targetShift.serviceType];
 
-export function reassingShift(targetShiftID: string, cleanerID: Shift, allShifts: Shift[]): Shift | undefined {}
+  if (!requiredSkill) return [];
+
+  return cleaners.filter((cleaner) => {
+    if (!cleaner.availableToday) return false;
+    if (!cleaner.skills.includes(requiredSkill)) return false;
+
+    return !findTimeConflict(cleaner.id, targetShift, allShifts);
+  });
+}
+
+export function reassingShift(
+  targetShiftID: string,
+  cleanerID: string,
+  allShifts: Shift[],
+  cleaners: Cleaner[],
+): Shift[] {}
