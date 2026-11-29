@@ -6,7 +6,7 @@ export function SummaryCards({ total, confirmed, uncovered, available }: Props) 
   const items = [
     { label: "Vuoroja yhteensä", value: total, tone: "" },
     { label: "Vahvistettu", value: confirmed, tone: "text-success" },
-    { label: "Kattamatta", value: uncovered, tone: "text-warning", highlight: uncovered > 0 },
+    { label: "Puuttuu", value: uncovered, tone: "text-warning", highlight: uncovered > 0 },
     { label: "Vapaita siivoojia", value: available, tone: "" },
   ];
   return (
