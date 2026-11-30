@@ -83,8 +83,8 @@ export function DispatcherDashboard({ dateLabel, shifts, cleaners, candidates, a
             <p className="text-sm text-muted-foreground md:hidden">{dateLabel}</p>
             <h1 className="text-2xl font-semibold tracking-tight">Päivän vuorot</h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              {stats.total} vuoroa, joista {stats.uncovered} kattamatta ja {stats.reassigned} uudelleenjaettu. Tarkista
-              kattamattomat vuorot ensin.
+              {stats.total} vuoroa, joista {stats.uncovered} puuttuu ja {stats.reassigned} uudelleenjaettu. Tarkista
+              puuttuvat vuorot ensin.
             </p>
           </div>
           {/* TODO(reset-to-sample-data): wire onClick to restore mockData.ts state. */}
