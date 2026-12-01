@@ -47,15 +47,15 @@ export function DispatcherDashboard({ dateLabel, shifts, cleaners, candidates, a
     if (!selected) return;
 
     try {
-      setCurrentShifts((current) => reassignShift(selected.id, cleanerId, current, cleaners));
+      // Compute first so a rejected replacement throws here and is caught below.
+      const updatedShifts = reassignShift(selected.id, cleanerId, currentShifts, cleaners);
+      setCurrentShifts(updatedShifts);
 
-      setCurrentShifts(updateShifts);
-
-      const cleaner = cleaners.find((item) => item.id === cleaner.id);
+      const cleaner = cleaners.find((item) => item.id === cleanerId);
 
       setCurrentActivity((current) => [
         {
-          id: "reassigned-${selected.id}-${Date.now()}",
+          id: `reassigned-${selected.id}-${Date.now()}`,
           time: new Date().toLocaleTimeString("fi-FI", {
             hour: "2-digit",
             minute: "2-digit",
