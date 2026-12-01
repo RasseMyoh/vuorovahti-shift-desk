@@ -31,4 +31,4 @@ use the editor.
 
 ## Project rules
 - Shift demo lives in src/features/shifts: types.ts (interfaces), mockData.ts (fictional data only), components/ (presentation). Why: user will plug in their own TypeScript logic later.
-- Components receive data via props and must not mutate assignments/statuses; workflow buttons stay disabled until the user wires logic. Why: scaffold-only scope.
+- Shift changes go only through the user's pure functions in src/features/shifts/workflow.ts, called from DispatcherDashboard; other components render props and call handlers. Why: the user owns the business logic.
