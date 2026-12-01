@@ -38,3 +38,5 @@ Kokeilin demossa käsin seuraavat tilanteet:
 - Esimerkkidatan palauttaminen uudelleenjaon jälkeen.
 
 Demo käyttää vain fiktiivisiä nimiä, asiakkaita ja työvuoroja.
+
+Rajaukset: Sijaisuuden valinta ja vahvistus toimivat, mutta poissaolon merkitseminen käyttöliittymästä ei ole toteutettu.
