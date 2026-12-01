@@ -2,8 +2,8 @@ Vuorovahti
 
 Vuorovahti on kuvitteellisen siivousyrityksen työnjohtajalle tehty demo. Sen avulla voi tarkastella päivän työvuoroja ja käsitellä kattamattoman vuoron sijaisuutta.
 
-Demo: [Avaa Vuorovahti](https://vuorovahti-shift-beacon.lovable.app/)  
-Lähdekoodi: [GitHub-repositorio](https://github.com/RasseMyoh/vuorovahti-shift-desk)
+Demo: https://vuorovahti-shift-beacon.lovable.app/
+Lähdekoodi: https://github.com/RasseMyoh/vuorovahti-shift-desk
 
 Ratkaistu ongelma
 
