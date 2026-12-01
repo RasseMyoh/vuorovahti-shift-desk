@@ -1,15 +1,15 @@
-# Vuorovahti
+Vuorovahti
 
 Vuorovahti on kuvitteellisen siivousyrityksen työnjohtajalle tehty demo. Sen avulla voi tarkastella päivän työvuoroja ja käsitellä kattamattoman vuoron sijaisuutta.
 
-**Demo:** [Avaa Vuorovahti](https://vuorovahti-shift-beacon.lovable.app/)  
-**Lähdekoodi:** [GitHub-repositorio](https://github.com/RasseMyoh/vuorovahti-shift-desk)
+Demo: [Avaa Vuorovahti](https://vuorovahti-shift-beacon.lovable.app/)  
+Lähdekoodi: [GitHub-repositorio](https://github.com/RasseMyoh/vuorovahti-shift-desk)
 
-## Ratkaistu ongelma
+Ratkaistu ongelma
 
 Kun siivooja ilmoittaa poissaolosta, työnjohtajan pitää löytää vuorolle sopiva sijainen ilman päällekkäisiä varauksia. Demo näyttää, miten kattamaton vuoro voidaan osoittaa vapaalle ja tehtävään sopivalle työntekijälle sekä miten sopimaton valinta estetään.
 
-## Toiminnallisuudet
+Toiminnallisuudet
 
 - Päivän työvuorojen, työntekijöiden ja vuorotilanteen tarkastelu.
 - Kattamattoman vuoron valinta ja sijaisehdokkaiden näyttäminen.
@@ -20,15 +20,15 @@ Kun siivooja ilmoittaa poissaolosta, työnjohtajan pitää löytää vuorolle so
 - Tapahtumalokin päivitys onnistuneen uudelleenjaon yhteydessä.
 - Esimerkkidatan palauttaminen alkuperäiseen tilaan.
 
-## Oma toteutukseni
+Oma toteutukseni
 
 Käytin Lovablea käyttöliittymän rungon luomiseen. Toteutin ja kytkin itse TypeScriptillä vuoron uudelleenjaon keskeistä logiikkaa: päällekkäisten vuorojen tarkistuksen, sijaiskelpoisuuden arvioinnin ja vuoron tietojen päivittämisen. Lisäksi kytkin työnkulun käyttöliittymän valintoihin, yhteenvetolukuihin ja tapahtumalokiin.
 
-## Teknologiat ja rajaukset
+Teknologiat ja rajaukset
 
 Projekti käyttää Reactia ja TypeScriptiä. Demo käyttää kuvitteellista esimerkkidataa eikä yhdisty oikeisiin henkilötietoihin, yritysjärjestelmiin tai ulkoisiin palveluihin. Muutokset säilyvät demossa selaimen nykyisen istunnon ajan; esimerkkidatan palautus tai sivun uudelleenlataus palauttaa lähtötilanteen.
 
-## Testaus
+Testaus
 
 Kokeilin demossa käsin seuraavat tilanteet:
 
