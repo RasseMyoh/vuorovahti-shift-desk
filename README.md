@@ -22,7 +22,7 @@ Toiminnallisuudet
 
 Oma toteutukseni
 
-Käytin Lovablea käyttöliittymän rungon luomiseen. Toteutin ja kytkin itse TypeScriptillä vuoron uudelleenjaon keskeistä logiikkaa: päällekkäisten vuorojen tarkistuksen, sijaiskelpoisuuden arvioinnin ja vuoron tietojen päivittämisen. Lisäksi kytkin työnkulun käyttöliittymän valintoihin, yhteenvetolukuihin ja tapahtumalokiin.
+Käytin Lovablea käyttöliittymän rungon luomiseen. Toteutin ja kytkin itse TypeScriptillä vuoron uudelleenjaon: päällekkäisten vuorojen tarkistuksen, sijaiskelpoisuuden arvioinnin ja vuoron tietojen päivittämisen. Lisäksi kytkin työnkulun käyttöliittymän valintoihin, yhteenvetolukuihin ja tapahtumalokiin.
 
 Teknologiat ja rajaukset
 
