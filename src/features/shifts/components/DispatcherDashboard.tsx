@@ -48,6 +48,23 @@ export function DispatcherDashboard({ dateLabel, shifts, cleaners, candidates, a
 
     try {
       setCurrentShifts((current) => reassignShift(selected.id, cleanerId, current, cleaners));
+
+      setCurrentShifts(updateShifts);
+
+      const cleaner = cleaners.find((item) => item.id === cleaner.id);
+
+      setCurrentActivity((current) => [
+        {
+          id: "reassigned-${selected.id}-${Date.now()}",
+          time: new Date().toLocaleTimeString("fi-FI", {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+          message: `${selected.customerName} uudelleenjaettu: ${cleaner?.name ?? cleanerId}.`,
+        },
+        ...current,
+      ]);
+
       setSelectedCleanerId(null);
     } catch (error) {
       alert(error instanceof Error ? error.message : "Uudelleenjako ei onnistunut.");
@@ -72,7 +89,10 @@ export function DispatcherDashboard({ dateLabel, shifts, cleaners, candidates, a
     setSelectedId(shifts.find((Shift) => Shift.status === "uncovered")?.id ?? shifts[0]?.id ?? null);
     setSelectedCleanerId(null);
     setSheetOpen(false);
+    setCurrentActivity(activity);
   };
+
+  const [currentActivity, setCurrentActivity] = useState(activity);
 
   return (
     <div className="min-h-screen bg-background">
@@ -103,7 +123,7 @@ export function DispatcherDashboard({ dateLabel, shifts, cleaners, candidates, a
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem]">
           <div className="min-w-0 space-y-6">
             <ShiftList shifts={currentShifts} cleaners={cleaners} selectedId={selectedId} onSelect={handleSelect} />
-            <ActivityLog entries={activity} />
+            <ActivityLog entries={currentActivity} />
           </div>
           <aside className="hidden lg:block">
             <div className="sticky top-6 rounded-lg border bg-card p-5">{details}</div>
